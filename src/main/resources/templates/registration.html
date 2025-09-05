@@ -10,7 +10,7 @@
     <div class="card shadow-lg p-4 rounded-4 w-50">
         <h2 class="text-center mb-4">Register</h2>
 
-        <form th:object="${User}" action="/register" method="post" novalidate>
+        <form th:object="${student}" action="/register" method="post" novalidate>
 
             <!-- First Name -->
             <div class="mb-3">
@@ -32,6 +32,40 @@
                 <input type="email" th:field="*{email}" id="email" class="form-control" placeholder="exemple@mail.com">
                 <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-danger "></p>
             </div>
+
+            <!-- Level -->
+            <div class="mb-3">
+                <label for="level" class="form-label">Level</label>
+                <select th:field="*{level}" id="level" class="form-control">
+                    <option value="" disabled selected>-- Choose your level --</option>
+                    <option value="freshmen">Freshmen</option>
+                    <option value="sophomore">Sophomore</option>
+                    <option value="junior">Junior</option>
+                    <option value="senior">Senior</option>
+                </select>
+                <p th:if="${#fields.hasErrors('level')}" th:errors="*{level}" class="text-danger"></p>
+            </div>
+
+            <!-- Speciality (corrigé) -->
+            <div class="mb-3">
+                <label for="speciality" class="form-label">Speciality</label>
+                <select th:field="*{speciality}" id="speciality" class="form-control">
+                    <option value="" disabled selected>-- Choose your speciality --</option>
+                    <option value="computer science">Computer Science</option>
+                    <option value="maths">Mathematics</option>
+                    <option value="physics">Physics</option>
+                    <option value="chemistry">Chemistry</option>
+                </select>
+                <p th:if="${#fields.hasErrors('speciality')}" th:errors="*{speciality}" class="text-danger"></p>
+            </div>
+
+            <!-- Date of birth (adapte le nom au champ du form: dateNaissance) -->
+            <div class="mb-3">
+                <label for="dateNaissance" class="form-label">Date of birth</label>
+                <input type="date" th:field="*{date_de_naissance}" id="dateNaissance" class="form-control">
+                <p th:if="${#fields.hasErrors('date_de_naissance')}" th:errors="*{date_de_naissance}" class="text-danger"></p>
+            </div>
+
 
             <!-- Password -->
             <div class="mb-3">

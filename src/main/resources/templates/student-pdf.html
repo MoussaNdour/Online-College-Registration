@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Enrollment Certificate</title>
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            margin: 50px;
+            line-height: 1.6;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .header h2 {
+            font-size: 18px;
+            margin: 0;
+            font-weight: normal;
+        }
+
+        .content {
+            margin-top: 30px;
+        }
+
+        .content p {
+            font-size: 14px;
+            text-align: justify;
+        }
+
+        .student-info {
+            margin: 20px 0;
+            padding: 10px;
+            border: 1px solid #000;
+        }
+
+        .footer {
+            margin-top: 60px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+
+        .signature {
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>University of Computer Science</h1>
+    <h2>Office of Admissions</h2>
+    <hr/>
+</div>
+
+<div class="content">
+    <h2 style="text-align:center; text-decoration: underline;">Enrollment Certificate</h2>
+
+    <p>
+        This is to certify that <strong th:text="${registration.student.firstName} + ' ' + ${registration.student.familyName}"></strong>,
+        born on <span th:text="${#dates.format(registration.student.date_de_naissance, 'dd MMMM yyyy')}"></span>,
+        is officially enrolled at the University of Computer Science for the academic year
+        <span th:text="${#dates.format(registration.registration_date, 'yyyy')}"></span>.
+    </p>
+
+    <div class="student-info">
+        <p><strong>Student Card Number:</strong> <span th:text="${registration.student.studentCardNumber}"></span></p>
+        <p><strong>Level:</strong> <span th:text="${registration.student.level}"></span></p>
+        <p><strong>Speciality:</strong> <span th:text="${registration.student.speciality}"></span></p>
+        <p><strong>Email:</strong> <span th:text="${registration.student.email}"></span></p>
+        <p><strong>Payment Method:</strong> <span th:text="${registration.paymentMethod}"></span></p>
+        <p><strong>Payment Date:</strong> <span th:text="${#dates.format(registration.paymentDate, 'dd MMMM yyyy')}"></span></p>
+    </div>
+
+    <p>
+        Issued on <span th:text="${#dates.format(registration.registration_date, 'dd MMMM yyyy')}"></span>.
+    </p>
+</div>
+
+<div class="footer">
+    <div class="seal">
+        <p>University Seal</p>
+        <p>____________________</p>
+    </div>
+
+    <div class="signature">
+        <p>Registrar</p>
+        <p>____________________</p>
+    </div>
+</div>
+</body>
+</html>

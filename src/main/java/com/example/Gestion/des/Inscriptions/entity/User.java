@@ -1,11 +1,14 @@
 package com.example.Gestion.des.Inscriptions.entity;
 
+import java.util.Date;
+
 public class User {
     private String firstName;
     private String familyName;
     private String email;
     private String password;
     private String role;
+    private Date date_de_naissance;
 
     public User(){
 
@@ -49,5 +52,13 @@ public class User {
 
     public void setRole(String role) {
         this.role = role;
+    }
+
+    public Date getDate_de_naissance() {
+        return date_de_naissance;
+    }
+
+    public void setDate_de_naissance(Date date_de_naissance) {
+        this.date_de_naissance = date_de_naissance;
     }
 }

@@ -3,6 +3,9 @@ package com.example.Gestion.des.Inscriptions.form;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.util.Date;
 
 public class UserForm {
     @NotBlank(message="The firstName field must be filled")
@@ -13,6 +16,8 @@ public class UserForm {
     private String email;
     @Size(min=8,max=30, message="Le mot de passe doit avoir une longeur comprise entre 8 et 30 characteres")
     private String password;
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    private Date date_de_naissance;
 
     private String role;
 
@@ -58,5 +63,13 @@ public class UserForm {
 
     public void setRole(String role) {
         this.role = role;
+    }
+
+    public Date getDate_de_naissance() {
+        return date_de_naissance;
+    }
+
+    public void setDate_de_naissance(Date date_de_naissance) {
+        this.date_de_naissance = date_de_naissance;
     }
 }
